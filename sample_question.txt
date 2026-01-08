@@ -1,0 +1,33 @@
+श्रेणी (Category),क्र.सं.,AI मॉडल के लिए प्रश्न,उद्देश्य
+डेटा पदानुक्रम (Hierarchy),1,"""जन आधार सदस्य जोड़ने में त्रुटि"" की शिकायत किस मुख्य विभाग के अंतर्गत आएगी?",यह जांचना कि क्या AI 'Level 3' की समस्या को 'Level 0' (IT विभाग) से जोड़ पा रहा है।
+,2,"""सीवरेज ओवरफ्लो"" की शिकायत दर्ज करने के लिए कौन सा विभाग जिम्मेदार है?",विशिष्ट समस्या को नगर निगम/नगर पालिका से मैप करना।
+,3,शिक्षा विभाग (Education) के अंतर्गत आने वाली सभी उप-सेवाओं की सूची दें।,पैरेंट आईडी (Parent ID) के आधार पर सभी चाइल्ड रिकॉर्ड्स को खोजना।
+बहुभाषी सहायता (Multilingual),4,राजस्व विभाग (Revenue Department) को मारवाड़ी भाषा में क्या कहा जाता है?,name_marwari फील्ड (जमीन महकमो) की सटीकता जाँचना।
+,5,"अगर कोई उपयोगकर्ता कहे ""बिजली रो बिल ज्यादा आयो है"", तो उसे किस विभाग में भेजेंगे?",स्थानीय भाषा के शब्दों को सही विभाग (ऊर्जा विभाग) से जोड़ना।
+,6,भ्रष्टाचार निरोधक ब्यूरो (ACB) का हिंदी विवरण क्या है?,name_hi और description फील्ड की जानकारी निकालना।
+तर्क और डेटा संरचना,7,इस सिस्टम में कुल कितने मुख्य विभाग (Level 0) उपलब्ध हैं?,parent_id IS NULL वाले रिकॉर्ड्स की गिनती करना।
+,8,"""पोर्टल सर्वर त्रुटि 500"" किस प्रकार की समस्या है और यह किन विभागों पर लागू होती है?",यह जाँचना कि AI 'Cross-Join' से बनी सामान्य समस्याओं को समझता है या नहीं।
+,9,"क्या ""पट्टा जारी करना"" (Patta Issuance) जेडीए (JDA) और नगर निगम दोनों से संबंधित हो सकता है?",डेटा के पदानुक्रम के बीच अंतर स्पष्ट करना।
+उपयोगकर्ता अनुभव (NLP),10,"""मुझे छात्रवृत्ति (Scholarship) का फॉर्म भरना है,"" इसके लिए सही रास्ता (Path) क्या होगा?",विभाग → वर्टिकल → सेवा के क्रम को समझाना।
+,11,"यदि किसी क्लर्क ने रिश्वत मांगी है, तो इसकी शिकायत करने की प्रक्रिया क्या है?",ACB विभाग और संबंधित 'Bribe' श्रेणी की पहचान करना।
+,12,सड़क मरम्मत (Road repair) के लिए PWD और नगर निगम के बीच कैसे चयन करें?,description के आधार पर दो मिलते-जुलते विभागों में अंतर करना।
+तकनीकी समस्या निवारण,13,"जन आधार में ""बैंक खाता लिंक नहीं"" होने पर उपयोगकर्ता को क्या करना चाहिए?",डेटासेट में दी गई समस्याओं के आधार पर सुझाव देना।
+,14,इस डेटासेट में 'Level 2' और 'Level 3' के बीच मुख्य अंतर क्या है?,डेटा की गहराई (Granularity) को समझना।
+
+
+
+Category,S.No,Question for AI Model,Goal of the Question
+Data Hierarchy,1,"Under which main department does ""Jan Aadhaar Member Addition Error"" fall?",Tests the ability to trace child rows back to Level 0 (DoIT&C).
+,2,"If a user has a complaint about ""Sewerage Overflow,"" which Municipal body (Level 0) should it be assigned to?",Tests mapping of Level 3 issues to Level 0/1 categories.
+,3,"List all sub-services available under the ""Education Department.""",Tests retrieval of Level 1 and Level 2 children for a specific ID.
+Multilingual Support,4,"What is the Marwari term used for the ""Revenue Department""?","Tests retrieval of the name_marwari field (""जमीन महकमो"")."
+,5,"A user says ""Mhari light koni chale,"" which category ID does this relate to?","Tests semantic mapping of Marwari phrases to ""Street Light"" or ""Energy."""
+,6,"Provide the Hindi description for ""Anti-Corruption Bureau"" services.",Tests translation/retrieval accuracy of name_hi.
+Logic & Scale,7,How many unique departments (Level 0) are currently in the system?,Tests the ability to filter by parent_id IS NULL.
+,8,"The database is limited to 10,000 rows; how does the system handle a generic ""Portal Server Error 500"" across different departments?","Tests if the AI understands that ""Error 500"" is a cross-joined repeating issue."
+,9,"If I delete the ""Police Department"" (ID 2), what happens to ""Accidental Case Reporting""?",Tests understanding of relational integrity (parent-child dependencies).
+User Intent (NLP),10,A user wants to report a bribe taken by a clerk. What is the exact path for this complaint?,Tests navigation: ACB (11) → Bribe/Corruption → Complaint: Officer Demanding Money.
+,11,"""I need to apply for my daughter's scholarship."" Which department handles this?",Tests keyword mapping (Scholarship -> Education).
+,12,"What is the difference between ""Nagar Nigam"" and ""Nagar Palika"" based on the descriptions?",Tests the AI’s ability to distinguish between Level 0 categories 4 and 5.
+Troubleshooting,13,"Why might a ""Jan Aadhaar e-KYC"" issue be rejected if the bank account isn't linked?",Tests contextual understanding of the related issues in the dataset.
+,14,"A user complains about ""Illegal Hoardings."" Which level of the hierarchy is this?","Identifies the record as a Level 3 ""Mass Issue."""

@@ -6,7 +6,7 @@ $conn = new mysqli("localhost", "admin", "Admin@123", "sampark");
 $result = $conn->query("SELECT q.id as queue_id, c.id as cat_id, c.name_en, c.description 
                         FROM embedding_queue q 
                         JOIN sampark_categories c ON q.category_id = c.id 
-                        LIMIT 500");
+                        LIMIT 50000");
 while ($row = $result->fetch_assoc()) {
     $textToEmbed = "Category: " . $row['name_en'] . ". Details: " . $row['description'];
     

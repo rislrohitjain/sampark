@@ -200,7 +200,15 @@ function askLlama3($prompt, $host, $model) {
     $ch = curl_init($host . '/api/generate');
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, true);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['model' => $model, 'prompt' => $prompt, 'stream' => false]));
+    curl_setopt($ch, CURLOPT_POSTFIELDS, 
+	json_encode(
+			[
+			'model' => $model, 
+			'prompt' => $prompt, 
+			'stream' => false
+			]
+		)
+	);
     $res = json_decode(curl_exec($ch), true);
     curl_close($ch);
     return $res['response'] ?? "AI Error";
